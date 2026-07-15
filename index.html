@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Noemí World ❤️</title>
+
+
+<style>
+
+*{
+box-sizing:border-box;
+font-family:'Arial',sans-serif;
+}
+
+
+body{
+
+margin:0;
+min-height:100vh;
+width:100%;
+overflow:hidden;
+
+background:
+radial-gradient(circle at top,#552080,#090014);
+
+color:white;
+
+}
+
+/* ESTRELLAS */
+
+.star{
+
+position:absolute;
+
+width:4px;
+height:4px;
+
+background:white;
+
+border-radius:50%;
+
+animation:float 10s linear infinite;
+
+opacity:.8;
+
+}
+
+
+@keyframes float{
+
+from{
+transform:translateY(100vh);
+}
+
+to{
+transform:translateY(-10vh);
+}
+
+}
+
+
+
+/* PANELES */
+
+.panel{
+
+position:absolute;
+
+top:50%;
+left:50%;
+
+transform:translate(-50%,-50%);
+
+
+width:340px;
+max-width:90%;
+
+
+background:rgba(255,255,255,.12);
+
+backdrop-filter:blur(15px);
+
+
+border-radius:25px;
+
+
+padding:25px;
+
+
+text-align:center;
+
+
+box-shadow:0 0 35px #ff5cd8;
+
+
+animation:entrada .6s;
+
+}
+
+
+
+@keyframes entrada{
+
+from{
+
+opacity:0;
+
+transform:translate(-50%,-50%) scale(.7);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translate(-50%,-50%) scale(1);
+
+}
+
+}
+
+
+
+.hidden{
+
+display:none;
+
+}
+
+
+
+h1{
+
+color:#ffb7e8;
+
+}
+
+
+
+button{
+
+
+background:#ff4fa3;
+
+
+border:none;
+
+
+color:white;
+
+
+padding:12px 20px;
+
+
+border-radius:20px;
+
+
+cursor:pointer;
+
+
+margin:5px;
+
+
+transition:.3s;
+
+
+font-size:15px;
+
+
+}
+
+
+
+button:hover{
+
+
+transform:scale(1.1);
+
+
+}
+
+
+
+input{
+
+
+padding:10px;
+
+
+border:none;
+
+
+border-radius:15px;
+
+
+text-align:center;
+
+
+margin:5px;
+
+
+width:90%;
+
+
+}
+
+
+
+
+
+/* HUD */
+
+
+.hud{
+
+
+position:fixed;
+
+
+top:15px;
+
+
+right:15px;
+
+
+background:rgba(0,0,0,.45);
+
+
+padding:15px;
+
+
+border-radius:20px;
+
+
+z-index:10;
+
+
+text-align:center;
+
+
+box-shadow:0 0 15px #ff4fa3;
+
+
+}
+
+
+
+
+.hud button{
+
+
+display:block;
+
+
+width:120px;
+
+
+}
+
+
+
+
+
+/* VENTANAS */
+
+
+.window{
+
+
+position:fixed;
+
+
+top:50%;
+
+
+left:50%;
+
+
+transform:translate(-50%,-50%);
+
+
+width:350px;
+
+
+max-width:90%;
+
+
+max-height:80vh;
+
+
+overflow:auto;
+
+
+background:#170022;
+
+
+padding:20px;
+
+
+border-radius:25px;
+
+
+z-index:20;
+
+
+display:none;
+
+
+box-shadow:0 0 40px #ff4fa3;
+
+
+animation:pop .4s;
+
+
+}
+
+
+
+
+@keyframes pop{
+
+
+from{
+
+transform:translate(-50%,-50%) scale(0);
+
+}
+
+
+to{
+
+transform:translate(-50%,-50%) scale(1);
+
+}
+
+
+}
+
+
+
+
+
+/* TARJETAS DE CANCIONES */
+
+
+.card{
+
+
+background:rgba(255,255,255,.12);
+
+
+padding:15px;
+
+
+border-radius:18px;
+
+
+margin:12px 0;
+
+
+}
+
+
+
+.card small{
+
+color:#ffd6f5;
+
+}
+
+
+
+
+/* POPUP */
+
+
+.popup{
+
+
+position:fixed;
+
+
+top:50%;
+
+
+left:50%;
+
+
+transform:translate(-50%,-50%);
+
+
+background:white;
+
+
+color:#333;
+
+
+padding:30px;
+
+
+border-radius:25px;
+
+
+display:none;
+
+
+z-index:50;
+
+
+text-align:center;
+
+
+width:320px;
+
+
+max-width:90%;
+
+
+box-shadow:0 0 30px #ff4fa3;
+
+
+}
+
+
+
+
+
+/* JUEGO */
+
+
+.gameArea{
+
+
+height:300px;
+
+
+background:rgba(255,255,255,.08);
+
+
+border-radius:20px;
+
+
+position:relative;
+
+
+overflow:hidden;
+
+
+}
+
+
+
+
+.heartGame{
+
+
+position:absolute;
+
+
+font-size:35px;
+
+
+cursor:pointer;
+
+
+animation:heartMove 3s linear;
+
+
+}
+
+
+
+
+@keyframes heartMove{
+
+
+from{
+
+top:100%;
+
+}
+
+
+to{
+
+top:-20%;
+
+}
+
+
+}
+
+
+
+
+
+.level{
+
+
+font-size:18px;
+
+color:#ffd6f5;
+
+
+}
+
+
+
+
+
+/* REPRODUCTOR */
+
+
+.player{
+
+
+background:rgba(255,255,255,.1);
+
+padding:10px;
+
+border-radius:15px;
+
+margin-top:15px;
+
+}
+
+
+audio{
+
+width:100%;
+
+}
+
+
+
+
+/* VERSION CELULAR */
+
+
+@media(max-width:600px){
+
+
+body{
+
+overflow:auto;
+
+}
+
+
+
+.panel{
+
+width:90%;
+
+padding:20px;
+
+}
+
+
+
+.hud{
+
+
+top:auto;
+
+
+bottom:10px;
+
+
+right:50%;
+
+
+transform:translateX(50%);
+
+
+width:90%;
+
+
+}
+
+
+
+.hud button{
+
+
+display:inline-block;
+
+
+width:auto;
+
+
+}
+
+
+
+.window{
+
+
+width:92%;
+
+
+max-height:70vh;
+
+
+}
+
+
+
+button{
+
+
+padding:14px 18px;
+
+
+}
+
+
+
+h1{
+
+font-size:25px;
+
+}
+
+
+}
+
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- LOGIN -->
+
+
+<div class="panel" id="login">
+
+
+<h1>
+❤️ Noemí World ❤️
+</h1>
+
+
+<p>
+Ingresa nuestros nombres para entrar
+</p>
+
+
+<input id="name1" placeholder="Tu nombre">
+
+
+<br>
+
+
+<input id="name2" placeholder="Su nombre">
+
+
+<br><br>
+
+
+<button onclick="startGame()">
+
+🔓 Entrar
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+<!-- MUNDO PRINCIPAL -->
+
+
+<div class="panel hidden" id="world">
+
+
+<h1>
+🌌 Nuestro Mundo
+</h1>
+
+
+<p class="level">
+
+⭐ Nivel de amor:
+
+<span id="level">
+
+1
+
+</span>
+
+
+</p>
+
+
+<p>
+
+Explora nuestra historia y desbloquea recuerdos ❤️
+
+</p>
+
+
+</div>
+
+
+
+
+
+<!-- HUD -->
+
+
+<div class="hud hidden" id="hud">
+
+
+💎 Corazones:
+
+<span id="coins">
+100
+</span>
+
+
+<br>
+
+
+⭐ Nivel:
+
+<span id="hudLevel">
+1
+</span>
+
+
+
+<button onclick="openSongs()">
+
+🎵 Música
+
+</button>
+
+
+<button onclick="openShop()">
+
+🛒 Tienda
+
+</button>
+
+
+<button onclick="openGames()">
+
+🎮 Juegos
+
+</button>
+
+
+</div>
+<!-- MENU MUSICA -->
+
+<div class="window" id="musicMenu">
+
+<h2>
+🎵 Nuestra historia ❤️
+</h2>
+
+
+<div id="songList"></div>
+
+
+<div class="player">
+
+<audio id="audioPlayer" controls></audio>
+
+</div>
+
+
+<button onclick="closeWindows()">
+
+Cerrar
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+<!-- TIENDA -->
+
+
+<div class="window" id="shopMenu">
+
+
+<h2>
+🛒 Tienda de recuerdos
+</h2>
+
+
+<div id="shopList"></div>
+
+
+<button onclick="closeWindows()">
+
+Cerrar
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- MINIJUEGOS -->
+
+
+<div class="window" id="gamesMenu">
+
+
+<h2>
+🎮 Minijuegos
+</h2>
+
+
+<p>
+Atrapa corazones para ganar 💎
+</p>
+
+
+
+<button onclick="startHeartGame()">
+
+❤️ Jugar
+
+</button>
+
+
+
+<div class="gameArea" id="gameArea">
+
+</div>
+
+
+
+<p>
+
+Premio:
++10 corazones
+
+</p>
+
+
+
+<button onclick="closeWindows()">
+
+Cerrar
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- POPUP -->
+
+
+<div class="popup" id="popup">
+
+
+<h2 id="popupTitle">
+
+✨
+
+</h2>
+
+
+<p id="popupText">
+
+</p>
+
+
+<button onclick="closePopup()">
+
+Continuar
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<script>
+
+
+let hearts = 100;
+
+let level = 1;
+
+
+let unlockedSongs = [0];
+
+
+
+let audioActual = null;
+
+
+
+// PLAYLIST DE NUESTRA HISTORIA ❤️
+
+
+let songs = [
+
+
+
+{
+
+name:"🌱 El primer encuentro",
+
+song:"SEXTO SENTIDO",
+
+artist:"008RACCA",
+
+file:"canciones/sexto_sentido.mp3",
+
+price:0,
+
+text:"Representa el día que la conociste y esa primera sensación de conexión, ese momento donde algo especial empezó a aparecer ❤️"
+
+},
+
+
+
+{
+
+name:"💞 Cuando empezó a gustarme",
+
+song:"Lover Is a Day",
+
+artist:"Cuco",
+
+file:"canciones/lover_is_a_day.mp3",
+
+price:20,
+
+text:"Representa cuando todavía eran amigos, pero poco a poco empezó a nacer algo más. Esos pequeños momentos donde comenzó el cariño ✨"
+
+},
+
+
+
+{
+
+name:"🌹 El momento de acercarme",
+
+song:"Adán y Eva",
+
+artist:"Paulo Londra",
+
+file:"canciones/adan_y_eva.mp3",
+
+price:40,
+
+text:"Representa cuando decidiste dar el paso, hablarle más y acercarte a ella, dejando que la conexión creciera ❤️"
+
+},
+
+
+
+{
+
+name:"❤️ Cuando acepté lo que sentía",
+
+song:"Can't Help Falling in Love",
+
+artist:"Elvis Presley",
+
+file:"canciones/cant_help_falling_in_love.mp3",
+
+price:50,
+
+text:"Representa ese momento donde aceptaste tus sentimientos y entendiste que era imposible no enamorarte de ella 💕"
+
+},
+
+
+
+{
+
+name:"💖 Mi persona favorita",
+
+song:"Mi Persona Favorita",
+
+artist:"Río Roma",
+
+file:"canciones/mi_persona_favorita.mp3",
+
+price:70,
+
+text:"Representa cuando ella se convirtió en alguien especial, alguien capaz de hacer tus días más felices y diferentes 🌟"
+
+},
+
+
+
+{
+
+name:"🤍 Amar todo de ti",
+
+song:"Amor Completo",
+
+artist:"Mon Laferte",
+
+file:"canciones/amor_completo.mp3",
+
+price:80,
+
+text:"Representa conocer sus lados buenos y difíciles, aceptar quién es y aun así elegir quererla completamente ❤️"
+
+},
+
+
+
+{
+
+name:"✨ Nuestro futuro juntos",
+
+song:"Perfect",
+
+artist:"Ed Sheeran",
+
+file:"canciones/perfect.mp3",
+
+price:100,
+
+text:"Representa imaginar los momentos que vienen, construir recuerdos juntos y soñar con un futuro compartido 💫"
+
+},
+
+
+
+{
+
+name:"💍 Elegirte aunque haya obstáculos",
+
+song:"Rude",
+
+artist:"MAGIC!",
+
+file:"canciones/rude.mp3",
+
+price:120,
+
+text:"Representa luchar por la relación, superar dificultades y demostrar que quieres construir algo serio juntos 💪❤️"
+
+},
+
+
+
+{
+
+name:"👰 El gran día",
+
+song:"Marcha Nupcial",
+
+artist:"Tradicional",
+
+file:"canciones/marcha_nupcial.mp3",
+
+price:150,
+
+text:"Representa una promesa importante, un momento especial y la idea de caminar juntos hacia un nuevo capítulo 💍"
+
+},
+
+
+
+{
+
+name:"❤️ Nuestra canción",
+
+song:"A Thousand Years",
+
+artist:"Christina Perri",
+
+file:"canciones/a_thousand_years.mp3",
+
+price:200,
+
+text:"Representa un amor que permanece con el paso del tiempo, el cierre de nuestra historia y un recuerdo para siempre 🌙"
+
+}
+
+
+
+];
+
+
+
+
+
+
+
+
+function startGame(){
+
+
+login.classList.add("hidden");
+
+
+world.classList.remove("hidden");
+
+
+hud.classList.remove("hidden");
+
+
+createSongs();
+
+
+createShop();
+
+
+}
+
+
+
+
+
+
+
+// MENUS
+
+
+function openSongs(){
+
+
+closeWindows();
+
+
+musicMenu.style.display="block";
+
+
+}
+
+
+
+function openShop(){
+
+
+closeWindows();
+
+
+shopMenu.style.display="block";
+
+
+}
+
+
+
+
+function openGames(){
+
+
+closeWindows();
+
+
+gamesMenu.style.display="block";
+
+
+}
+
+
+
+
+
+
+
+function closeWindows(){
+
+
+musicMenu.style.display="none";
+
+
+shopMenu.style.display="none";
+
+
+gamesMenu.style.display="none";
+
+
+}
+
+// CREAR LISTA DE CANCIONES
+
+
+function createSongs(){
+
+
+let box=document.getElementById("songList");
+
+
+box.innerHTML="";
+
+
+
+songs.forEach((song,index)=>{
+
+
+let card=document.createElement("div");
+
+
+card.className="card";
+
+
+
+if(unlockedSongs.includes(index)){
+
+
+card.innerHTML=
+
+`
+
+🎵 <b>${song.name}</b>
+
+<br>
+
+<small>
+
+${song.song} - ${song.artist}
+
+</small>
+
+
+<br><br>
+
+
+✨ Capítulo desbloqueado
+
+
+<br><br>
+
+
+<button onclick="playSong(${index})">
+
+▶ Escuchar
+
+</button>
+
+`;
+
+
+
+}
+
+else{
+
+
+card.innerHTML=
+
+`
+
+🔒 <b>${song.name}</b>
+
+
+<br>
+
+
+<small>
+
+${song.song} - ${song.artist}
+
+</small>
+
+
+<br><br>
+
+
+💎 Precio:
+${song.price} ❤️
+
+
+<br><br>
+
+
+<button onclick="openShop()">
+
+🛒 Comprar
+
+</button>
+
+`;
+
+
+
+}
+
+
+
+box.appendChild(card);
+
+
+
+});
+
+
+}
+
+
+
+
+
+
+
+
+
+// CREAR TIENDA
+
+
+function createShop(){
+
+
+let box=document.getElementById("shopList");
+
+
+box.innerHTML="";
+
+
+
+songs.forEach((song,index)=>{
+
+
+if(unlockedSongs.includes(index))
+
+return;
+
+
+
+let item=document.createElement("div");
+
+
+item.className="card";
+
+
+
+item.innerHTML=
+
+`
+
+<b>${song.name}</b>
+
+<br>
+
+${song.song}
+
+<br><br>
+
+
+💎 Precio:
+
+${song.price} ❤️
+
+
+<br><br>
+
+
+<button onclick="buySong(${index})">
+
+Comprar
+
+</button>
+
+
+`;
+
+
+
+box.appendChild(item);
+
+
+
+});
+
+
+}
+
+
+
+
+
+
+
+
+
+// COMPRAR CANCION
+
+
+function buySong(index){
+
+
+let song=songs[index];
+
+
+
+if(hearts>=song.price){
+
+
+
+hearts-=song.price;
+
+
+unlockedSongs.push(index);
+
+
+
+updateHUD();
+
+
+createSongs();
+
+
+createShop();
+
+
+
+showPopup(
+
+"✅ Capítulo desbloqueado",
+
+`
+
+Has desbloqueado:
+
+<br><br>
+
+<b>${song.name}</b>
+
+<br><br>
+
+❤️ Continúa nuestra historia...
+
+`
+
+);
+
+
+
+}
+
+
+
+else{
+
+
+showPopup(
+
+"😢 No tienes suficientes corazones",
+
+"Juega para conseguir más corazones 💎"
+
+);
+
+
+}
+
+
+
+}
+
+
+
+
+
+
+
+
+
+// REPRODUCIR CANCIONES
+
+
+function playSong(index){
+
+
+let song=songs[index];
+
+
+
+if(audioActual){
+
+
+audioActual.pause();
+
+
+audioActual.currentTime=0;
+
+
+}
+
+
+
+audioActual=document.getElementById("audioPlayer");
+
+
+
+audioActual.src=song.file;
+
+
+audioActual.play();
+
+
+
+showPopup(
+
+"🎧 Reproduciendo",
+
+`
+
+<b>${song.name}</b>
+
+<br>
+
+${song.song} - ${song.artist}
+
+<br><br>
+
+${song.text}
+
+`
+
+);
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+// DETENER MUSICA AL CERRAR MENU
+
+
+function closeWindows(){
+
+
+if(audioActual){
+
+
+audioActual.pause();
+
+
+audioActual.currentTime=0;
+
+
+}
+
+
+
+musicMenu.style.display="none";
+
+
+shopMenu.style.display="none";
+
+
+gamesMenu.style.display="none";
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+// MINIJUEGO
+
+
+function startHeartGame(){
+
+
+
+let area=document.getElementById("gameArea");
+
+
+
+let heart=document.createElement("div");
+
+
+
+heart.className="heartGame";
+
+
+heart.innerHTML="❤️";
+
+
+
+heart.style.left=
+
+Math.random()*250+"px";
+
+
+
+heart.onclick=function(){
+
+
+
+heart.remove();
+
+
+
+addHearts(10);
+
+
+
+showPopup(
+
+"💖 Premio conseguido",
+
+"+10 corazones ❤️"
+
+);
+
+
+
+};
+
+
+
+area.appendChild(heart);
+
+
+
+
+setTimeout(()=>{
+
+
+if(heart.parentElement)
+
+heart.remove();
+
+
+
+},3000);
+
+
+
+}
+
+
+
+
+
+
+
+
+
+// SUMAR CORAZONES
+
+
+function addHearts(amount){
+
+
+
+hearts+=amount;
+
+
+
+if(hearts>=100*level){
+
+
+level++;
+
+}
+
+
+
+updateHUD();
+
+
+
+}
+
+
+
+
+
+
+
+
+
+// ACTUALIZAR HUD
+
+
+function updateHUD(){
+
+
+document.getElementById("coins").innerHTML=hearts;
+
+
+document.getElementById("level").innerHTML=level;
+
+
+document.getElementById("hudLevel").innerHTML=level;
+
+
+}
+
+
+
+
+
+
+
+
+
+// POPUP
+
+
+function showPopup(title,text){
+
+
+document.getElementById("popupTitle").innerHTML=title;
+
+
+document.getElementById("popupText").innerHTML=text;
+
+
+document.getElementById("popup").style.display="block";
+
+
+}
+
+
+
+
+function closePopup(){
+
+
+document.getElementById("popup").style.display="none";
+
+
+}
+
+
+
+
+
+
+// CREAR ESTRELLAS AUTOMATICAMENTE
+
+
+for(let i=0;i<40;i++){
+
+
+let star=document.createElement("div");
+
+
+star.className="star";
+
+
+star.style.left=Math.random()*100+"%";
+
+
+star.style.animationDelay=Math.random()*10+"s";
+
+
+document.body.appendChild(star);
+
+
+}
+
+
+
+</script>
+
+
+
+</body>
+
+</html>
